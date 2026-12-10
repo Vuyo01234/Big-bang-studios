@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" role="img" aria-labelledby="title desc">
+  <title id="title">Lime Dog Production — Concept 02: Clapper mark</title>
+  <desc id="desc">A horizontal logo with a clapperboard icon and a dog-head silhouette, paired with a bold two-line wordmark.</desc>
+
+  <rect width="1000" height="420" fill="#F7F8F1"/>
+
+  <!-- Clapperboard icon -->
+  <g transform="translate(60 70)">
+    <path d="M0 76 L320 76 L288 18 L-32 18 Z" fill="#111418"/>
+    <g fill="#A8D400">
+      <path d="M4 68 L44 68 L20 26 L-20 26 Z"/>
+      <path d="M84 68 L124 68 L100 26 L60 26 Z"/>
+      <path d="M164 68 L204 68 L180 26 L140 26 Z"/>
+      <path d="M244 68 L284 68 L260 26 L220 26 Z"/>
+    </g>
+    <rect x="0" y="76" width="320" height="220" rx="18" fill="#111418"/>
+
+    <!-- Dog silhouette inside the board -->
+    <ellipse cx="160" cy="196" rx="78" ry="70" fill="#A8D400"/>
+    <path d="M104 154 L80 82 L142 126 Z" fill="#A8D400"/>
+    <path d="M216 154 L240 82 L178 126 Z" fill="#A8D400"/>
+    <circle cx="132" cy="186" r="9" fill="#111418"/>
+    <circle cx="188" cy="186" r="9" fill="#111418"/>
+    <ellipse cx="160" cy="226" rx="30" ry="22" fill="#F7F8F1"/>
+    <ellipse cx="160" cy="218" rx="11" ry="8" fill="#111418"/>
+    <path d="M160 228 V238 M160 238 C150 248 140 248 134 241 M160 238 C170 248 180 248 186 241" fill="none" stroke="#111418" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Film perforations -->
+    <g fill="#F7F8F1" opacity="0.85">
+      <rect x="22" y="268" width="18" height="12" rx="2"/>
+      <rect x="56" y="268" width="18" height="12" rx="2"/>
+      <rect x="246" y="268" width="18" height="12" rx="2"/>
+      <rect x="280" y="268" width="18" height="12" rx="2"/>
+    </g>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="430" y="202" font-family="Arial Black, Impact, sans-serif" font-size="92" font-weight="900" letter-spacing="-2" fill="#111418">LIME DOG</text>
+  <text x="434" y="258" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" letter-spacing="18" fill="#111418">PRODUCTION</text>
+  <rect x="434" y="286" width="150" height="8" rx="4" fill="#A8D400"/>
+  <text x="434" y="326" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" letter-spacing="5" fill="#111418" opacity="0.65">FILM  /  MOTION  /  STUDIO</text>
+</svg>

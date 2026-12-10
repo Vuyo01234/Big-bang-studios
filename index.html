@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Big Bang Studio</title>
+  <meta name="description" content="Big Bang Studio is a creative agency based in Johannesburg, South Africa, working across photography, interactive media, motion, and brand design." />
+
+  <!-- Open Graph / Meta -->
+  <meta property="og:title" content="Big Bang Studio" />
+  <meta property="og:description" content="Big Bang Studio is a creative agency based in Johannesburg, South Africa, working across photography, interactive media, motion, and brand design." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Typography: editorial serif for display, restrained grotesque for text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Pure CSS stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-lang="en">
+
+  <!-- Fixed navigation -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-brand" aria-label="Big Bang Studio Home">
+        <svg class="nav-logo" viewBox="0 0 48 48" fill="none" stroke="currentColor" aria-hidden="true">
+          <circle cx="24" cy="24" r="18" stroke-width="1.2" opacity="0.85" />
+          <ellipse cx="24" cy="24" rx="18" ry="7" stroke-width="1" opacity="0.55" />
+          <ellipse cx="24" cy="24" rx="7" ry="18" stroke-width="1" opacity="0.55" />
+          <circle cx="24" cy="24" r="2.2" fill="currentColor" stroke="none" />
+        </svg>
+        <span class="nav-wordmark" aria-hidden="true">Big Bang Studio</span>
+      </a>
+
+      <!-- Desktop Nav Items -->
+      <nav class="nav-links" id="nav-links" aria-label="Main Navigation">
+        <a href="#work" class="nav-item">WORK</a>
+        <a href="#services" class="nav-item">SERVICES</a>
+        <a href="#about" class="nav-item">ABOUT</a>
+        <a href="#news" class="nav-item">NEWS</a>
+        <a href="#careers" class="nav-item">CAREERS</a>
+        <a href="#contact" class="nav-item">CONTACT</a>
+        <button type="button" class="lang-pill" id="lang-toggle" data-no-i18n aria-label="Toggle language between English and isiZulu">
+          <span class="lang-text">EN</span>
+        </button>
+      </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Open mobile menu" aria-expanded="false">
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Fullscreen Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <nav class="mobile-nav-links">
+        <a href="#work" class="mobile-nav-item">WORK</a>
+        <a href="#services" class="mobile-nav-item">SERVICES</a>
+        <a href="#about" class="mobile-nav-item">ABOUT</a>
+        <a href="#news" class="mobile-nav-item">NEWS</a>
+        <a href="#careers" class="mobile-nav-item">CAREERS</a>
+        <a href="#contact" class="mobile-nav-item">CONTACT</a>
+      </nav>
+      <div class="mobile-drawer-footer">
+        <button type="button" class="lang-pill mobile-lang-pill" id="mobile-lang-toggle" data-no-i18n>
+          <span>EN / ZUL</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ========================================================
+         HERO
+         ======================================================== -->
+    <section class="hero-section" id="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">
+            <span class="hero-eyebrow-mark" aria-hidden="true"></span>
+            Johannesburg, South Africa
+          </p>
+
+          <h1 class="hero-title">
+            <span class="hero-title-en">Big Bang<br><em>Studio</em></span>
+            <span class="hero-title-zl">Ukuqala<br><em>Komhlaba</em></span>
+          </h1>
+
+          <p class="hero-intro">
+            Photography, motion and interactive work, directed end to end
+            from one room in Johannesburg.
+          </p>
+
+          <dl class="hero-meta">
+            <div class="hero-meta-item">
+              <dt>Established</dt>
+              <dd>2026</dd>
+            </div>
+            <div class="hero-meta-item">
+              <dt>Niche</dt>
+              <dd>Photos · Videos · Interactive Media</dd>
+            </div>
+            <div class="hero-meta-item">
+              <dt>Availability</dt>
+              <dd>24/7</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-mark" aria-hidden="true">
+          <svg class="hero-orbit" viewBox="0 0 620 620" fill="none" stroke="currentColor">
+            <g class="hero-orbit-static">
+              <circle cx="310" cy="310" r="230" stroke-width="1" opacity="0.26" />
+              <circle cx="310" cy="310" r="186" stroke-width="1" opacity="0.14" />
+              <ellipse cx="310" cy="310" rx="230" ry="86" stroke-width="1" opacity="0.24" />
+              <ellipse cx="310" cy="310" rx="230" ry="150" stroke-width="1" opacity="0.12" />
+              <ellipse cx="310" cy="310" rx="86" ry="230" stroke-width="1" opacity="0.12" />
+              <ellipse cx="310" cy="310" rx="150" ry="230" stroke-width="1" opacity="0.09" />
+              <path d="M310 80v460M80 310h460" stroke-width="1" opacity="0.1" />
+            </g>
+            <g class="hero-orbit-ring-depth">
+              <g class="hero-orbit-ring">
+                <circle cx="310" cy="310" r="264" stroke-width="1" stroke-dasharray="1 9" opacity="0.45" />
+                <circle cx="310" cy="310" r="264" stroke-width="2" stroke-dasharray="110 1548" opacity="0.85" />
+              </g>
+            </g>
+            <g class="hero-orbit-core">
+              <circle cx="310" cy="310" r="2.5" fill="currentColor" stroke="none" opacity="0.85" />
+            </g>
+            <g class="hero-orbit-labels" stroke="none">
+              <text x="310" y="46" text-anchor="middle">26.2041° S / 28.0473° E</text>
+              <text x="310" y="592" text-anchor="middle">UKUQALA KOMHLABA</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         SECTION 01: SELECTED WORK (4 items)
+         ======================================================== -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">01 / PORTFOLIO</div>
+          <h2 class="section-title">Selected Work</h2>
+          <p class="section-subtitle">A selection of photography, interactive media, and motion work, with creative direction from Big Bang Studio.</p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="filter-bar" role="tablist" aria-label="Portfolio filters">
+          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">ALL</button>
+          <button type="button" class="filter-btn" data-filter="portrait" role="tab" aria-selected="false">PORTRAIT</button>
+          <button type="button" class="filter-btn" data-filter="event" role="tab" aria-selected="false">EVENT</button>
+          <button type="button" class="filter-btn" data-filter="brand" role="tab" aria-selected="false">BRAND</button>
+          <button type="button" class="filter-btn" data-filter="interactive" role="tab" aria-selected="false">INTERACTIVE MEDIA &amp; MOTION</button>
+        </div>
+
+        <!-- Work Grid (4 Selected Projects) -->
+        <div class="work-grid" id="work-grid">
+          <article class="work-card" data-category="portrait" data-project="portrait-series-01" tabindex="0" role="button" aria-label="Portrait Series 01 — VIEW CASE STUDY">
+            <div class="work-card-media">
+              <div class="media-placeholder gradient-1 has-media">
+                <img src="content/images/portfolio/portrait-series-01/thumb.jpg" alt="Low-key monochrome portrait looking upward toward natural side light" loading="lazy" />
+                <div class="card-visual-text">PORTRAIT 01</div>
+                <div class="media-overlay"><span class="view-tag">VIEW CASE STUDY</span></div>
+              </div>
+            </div>
+            <div class="work-card-info">
+              <div class="card-meta">
+                <span class="card-client">Portfolio Shoot</span>
+                <span class="card-award">9 Frames</span>
+              </div>
+              <h3 class="card-title">Portrait Series 01</h3>
+              <p class="card-desc">Natural-light portraits from the portfolio shoot, shot on location.</p>
+            </div>
+          </article>
+
+          <article class="work-card" data-category="event" data-project="sould-skool-sessions" tabindex="0" role="button" aria-label="Soul'd Skool Sessions — VIEW CASE STUDY">
+            <div class="work-card-media">
+              <div class="media-placeholder gradient-2">
+                <img src="content/images/portfolio/event-coverage-01/IMG_0654.jpg" alt="DJ smiling behind Pioneer DJ decks in a printed off-shoulder top at Soul'd Skool Sessions" loading="lazy" />
+                <div class="card-visual-text">SOUL'D SKOOL</div>
+                <div class="media-overlay"><span class="view-tag">VIEW CASE STUDY</span></div>
+              </div>
+            </div>
+            <div class="work-card-info">
+              <div class="card-meta">
+                <span class="card-client">Soul'd Skool</span>
+                <span class="card-award">15 Frames</span>
+              </div>
+              <h3 class="card-title">Soul'd Skool Sessions</h3>
+              <p class="card-desc">A 15-frame edit from a full night covering Soul'd Skool Sessions.</p>
+            </div>
+          </article>
+
+          <article class="work-card" data-category="brand" data-project="iskorobho-pop-up" tabindex="0" role="button" aria-label="i'skorobho — VIEW CASE STUDY">
+            <div class="work-card-media">
+              <div class="media-placeholder gradient-3">
+                <img src="content/images/portfolio/iskorobho-popup/IMG_0345.jpg" alt="i'skorobho pop-up shop hosts holding graphic t-shirts under red branded canopy" loading="lazy" />
+                <div class="card-visual-text">i'skorobho</div>
+                <div class="media-overlay"><span class="view-tag">VIEW CASE STUDY</span></div>
+              </div>
+            </div>
+            <div class="work-card-info">
+              <div class="card-meta">
+                <span class="card-client">i'skorobho</span>
+                <span class="card-award">Pop-Up Shop</span>
+              </div>
+              <h3 class="card-title">i'skorobho</h3>
+              <p class="card-desc">Brand imagery from the i'skorobho pop-up shop event.</p>
+            </div>
+          </article>
+
+          <article class="work-card" data-category="interactive" data-project="nokubongas-vlog" tabindex="0" role="button" aria-label="Nokubonga's Vlog — VIEW CASE STUDY">
+            <div class="work-card-media">
+              <div class="media-placeholder gradient-4">
+                <video src="content/images/portfolio/nokubonga-vlog/nokubonga-vlog-intro.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Nokubonga's Vlog animated intro film preview"></video>
+                <div class="card-visual-text">Nokubonga's Vlog</div>
+                <div class="media-overlay"><span class="view-tag">VIEW CASE STUDY</span></div>
+              </div>
+            </div>
+            <div class="work-card-info">
+              <div class="card-meta">
+                <span class="card-client">Nokubonga</span>
+                <span class="card-award">Intro Film</span>
+              </div>
+              <h3 class="card-title">Nokubonga's Vlog</h3>
+              <p class="card-desc">Vlog introduction film, from storyboards and character design to final cut.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         SECTION 02: CAPABILITIES & SERVICES
+         ======================================================== -->
+    <section class="section section-dark" id="services">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">02 / SERVICES</div>
+          <h2 class="section-title">What We Do</h2>
+          <p class="section-subtitle">Creative direction, photography, interactive media, and motion — all under one roof.</p>
+        </div>
+
+        <div class="services-list">
+          <div class="service-item">
+            <div class="service-number">01</div>
+            <div class="service-content">
+              <h3 class="service-title">Photography</h3>
+              <p class="service-summary">Portraits, editorial, product, and event coverage shot on location or in studio, lit with intent.</p>
+              <ul class="service-tags">
+                <li>Portrait &amp; Editorial</li>
+                <li>Product &amp; Still Life</li>
+                <li>Event Coverage</li>
+                <li>Retouching &amp; Colour</li>
+                <li>Art Direction</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <div class="service-number">02</div>
+            <div class="service-content">
+              <h3 class="service-title">Interactive Media &amp; Motion</h3>
+              <p class="service-summary">Motion systems, animated identity, and interactive pieces built for screens, spaces, and feeds.</p>
+              <ul class="service-tags">
+                <li>Motion Design</li>
+                <li>Animated Identity</li>
+                <li>Interactive Installations</li>
+                <li>Short-Form Social</li>
+                <li>Edit &amp; Colour Grade</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <div class="service-number">03</div>
+            <div class="service-content">
+              <h3 class="service-title">Brand Pr &amp; Design</h3>
+              <p class="service-summary">Identity systems, campaign design, and layout that give the photography somewhere to live.</p>
+              <ul class="service-tags">
+                <li>Visual Identity</li>
+                <li>Campaign Design</li>
+                <li>Editorial Layout</li>
+                <li>Type &amp; Wordmark</li>
+                <li>Print Production</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <div class="service-number">04</div>
+            <div class="service-content">
+              <h3 class="service-title">Digital</h3>
+              <p class="service-summary">Portfolio sites and content systems built to carry the work without getting in its way.</p>
+              <ul class="service-tags">
+                <li>Portfolio Websites</li>
+                <li>Content Systems</li>
+                <li>Landing Pages</li>
+                <li>Performance &amp; SEO</li>
+                <li>Accessibility</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         SECTION 03: ABOUT THE STUDIO
+         ======================================================== -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">03 / PHILOSOPHY</div>
+          <h2 class="section-title">Modern Craft</h2>
+          <p class="section-subtitle">Johannesburg, South Africa — shooting for the world.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text-col">
+            <h3 class="about-lead">
+              We make photographs, motion, and interactive work — and we direct the idea behind them, so nothing gets lost between the concept and the frame.
+            </h3>
+            <p class="about-body">
+              Led by God, first and always. We shoot portraits, events, campaigns, and music videos across Johannesburg, and travel for the stories worth travelling for.
+            </p>
+            <p class="about-body">
+              We keep the setup small and the standard high: one person behind the camera, one person on the direction, and a short line between you and both.
+            </p>
+
+            <div class="manifesto-card">
+              <div class="manifesto-quote">“Quality means doing it right when no one is looking.”<br>~ HENRY FORD</div>
+              <div class="manifesto-author">— Big Bang Studio Manifesto</div>
+            </div>
+          </div>
+
+          <div class="about-stats-col">
+            <div class="stat-card">
+              <div class="stat-num">JHB</div>
+              <div class="stat-label">Home Base</div>
+              <div class="stat-desc">Johannesburg, South Africa. On location across the country and abroad.</div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-num">1</div>
+              <div class="stat-label">Studio</div>
+              <div class="stat-desc">One team in Johannesburg, working as a single unit from concept through to delivery.</div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-num">4</div>
+              <div class="stat-label">Core Disciplines</div>
+              <div class="stat-desc">Photography, motion, interactive media, and brand design.</div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-num">1:1</div>
+              <div class="stat-label">Working Method</div>
+              <div class="stat-desc">You deal with the person holding the camera. No layers, no account managers.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         SECTION 04: NEWS & RECOGNITION
+         ======================================================== -->
+    <section class="section" id="news">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">04 / JOURNAL</div>
+          <h2 class="section-title">NEWS</h2>
+          <p class="section-subtitle">What we're shooting, booking, and working out.</p>
+        </div>
+
+        <div class="news-list">
+          <article class="news-item">
+            <div class="news-meta">
+              <span class="news-date">OCTOBER 2026</span>
+              <span class="news-cat">STUDIO</span>
+            </div>
+            <div class="news-body">
+              <h3 class="news-title">Big Bang Studio opens its Johannesburg studio</h3>
+              <p class="news-snippet">Creative direction, photography, interactive media, and motion, run from one room in Gauteng.</p>
+            </div>
+            <a href="#contact" class="news-link">READ NOTE →</a>
+          </article>
+
+          <article class="news-item">
+            <div class="news-meta">
+              <span class="news-date">SEPTEMBER 2026</span>
+              <span class="news-cat">AVAILABILITY</span>
+            </div>
+            <div class="news-body">
+              <h3 class="news-title">Booking now: portraits, events, and brand motion in Johannesburg</h3>
+              <p class="news-snippet">A limited number of sessions each month. Travel available across South Africa and abroad for the right brief.</p>
+            </div>
+            <a href="#contact" class="news-link">READ NOTE →</a>
+          </article>
+
+          <article class="news-item">
+            <div class="news-meta">
+              <span class="news-date">AUGUST 2026</span>
+              <span class="news-cat">PROCESS</span>
+            </div>
+            <div class="news-body">
+              <h3 class="news-title">Behind the frame: building a portrait with one light</h3>
+              <p class="news-snippet">A short breakdown of the setup we keep coming back to when the room is small and the clock is short.</p>
+            </div>
+            <a href="#contact" class="news-link">READ NOTE →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         SECTION 05: CAREERS
+         ======================================================== -->
+    <section class="section section-dark" id="careers">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">05 / CULTURE</div>
+          <h2 class="section-title">Work With Us</h2>
+          <p class="section-subtitle">We're a small studio in Johannesburg. When we need another pair of hands, it goes here.</p>
+        </div>
+
+        <div class="careers-wrapper">
+          <div class="careers-intro">
+            <h3 class="careers-lead">full-time staff, freelancers, brand partners, or clients.</h3>
+            <p>We keep a short roster of freelancers we call first. If you shoot, edit, grade, or retouch, introduce yourself.</p>
+            <div class="careers-perks">
+              <span class="perk-badge">Freelance Roster</span>
+              <span class="perk-badge">On-Set Experience</span>
+              <span class="perk-badge">Travel Projects</span>
+              <span class="perk-badge">Credit Where Due</span>
+            </div>
+          </div>
+
+          <div class="jobs-list">
+            <div class="job-item">
+              <div class="job-info">
+                <h4 class="job-title">Freelance Second Shooter</h4>
+                <div class="job-meta">Johannesburg • Per Project • Photography</div>
+              </div>
+              <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=vuyokumalo2.o%40gmail.com&amp;su=Application%3A%20Freelance%20Second%20Shooter" target="_blank" rel="noopener noreferrer" class="job-btn">APPLY NOW</a>
+            </div>
+
+            <div class="job-item">
+              <div class="job-info">
+                <h4 class="job-title">Video Editor — Short Form</h4>
+                <div class="job-meta">Remote / Johannesburg • Freelance • Motion</div>
+              </div>
+              <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=vuyokumalo2.o%40gmail.com&amp;su=Application%3A%20Video%20Editor%20%E2%80%94%20Short%20Form" target="_blank" rel="noopener noreferrer" class="job-btn">APPLY NOW</a>
+            </div>
+
+            <div class="job-item">
+              <div class="job-info">
+                <h4 class="job-title">Retoucher &amp; Colourist</h4>
+                <div class="job-meta">Remote • Freelance • Post-Production</div>
+              </div>
+              <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=vuyokumalo2.o%40gmail.com&amp;su=Application%3A%20Retoucher%20%26%20Colourist" target="_blank" rel="noopener noreferrer" class="job-btn">APPLY NOW</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         SECTION 06: CONTACT DETAILS
+         ======================================================== -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">06 / CONTACT</div>
+          <h2 class="section-title">Let's Create Together</h2>
+          <p class="section-subtitle">Direct lines to the studio for bookings, briefs, press, and collaborations.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-lead-col">
+            <h3 class="contact-lead">Reach the studio directly — no forms, no gatekeepers.</h3>
+            <p class="contact-note">
+              Send us a brief, booking request, or role application straight from your inbox, or copy our studio email below.
+            </p>
+
+            <div class="contact-actions">
+              <a
+                href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=vuyokumalo2.o%40gmail.com&amp;su=Studio%20Inquiry%20%E2%80%94%20Big%20Bang%20Studio"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="submit-btn"
+              >
+                <span>SEND INQUIRY</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </a>
+
+              <button type="button" class="copy-email-btn" id="copy-email-btn">
+                <span>COPY EMAIL</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="contact-info-wrap">
+            <div class="info-block">
+              <h4 class="info-label">DIRECT EMAIL &amp; BOOKINGS</h4>
+              <p class="info-value">
+                <a
+                  href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=vuyokumalo2.o%40gmail.com&amp;su=Studio%20Inquiry%20%E2%80%94%20Big%20Bang%20Studio"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >vuyokumalo2.o@gmail.com</a>
+              </p>
+              <p class="info-sub">Photography, motion &amp; interactive enquiries</p>
+            </div>
+
+            <div class="info-block">
+              <h4 class="info-label">PRESS &amp; MEDIA</h4>
+              <p class="info-value"><a href="mailto:press@bigbang.studio">press@bigbang.studio</a></p>
+              <p class="info-sub">Big Bang Studio communications</p>
+            </div>
+
+            <div class="info-block">
+              <h4 class="info-label">HEADQUARTERS</h4>
+              <p class="info-value">Big Bang Studio</p>
+              <p class="info-sub">Johannesburg, South Africa</p>
+            </div>
+
+            <div class="info-block">
+              <h4 class="info-label">AVAILABILITY</h4>
+              <p class="info-value">24/7</p>
+              <p class="info-sub">In studio &amp; on location</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================
+       INLINE MEDIA: every project image and video
+       (kept in the HTML as real tags; hidden so the layout is
+       unchanged - script.js still renders the visible galleries)
+       ======================================================== -->
+  <div class="inline-media" hidden aria-hidden="true">
+    <div class="inline-media-project" data-project="portrait-series-01">
+      <img src="content/images/portfolio/portrait-series-01/01.jpg" alt="Environmental monochrome portrait seated against a dark curtain looking upward" loading="lazy" />
+      <img src="content/images/portfolio/portrait-series-01/02.jpg" alt="Intimate close-up monochrome portrait with tilted head and crisp eye catchlights" loading="lazy" />
+      <img src="content/images/portfolio/portrait-series-01/03.jpg" alt="Chiaroscuro monochrome portrait holding a pencil and sketchbook" loading="lazy" />
+      <img src="content/images/portfolio/portrait-series-01/04.jpg" alt="Straight-on monochrome studio portrait softly illuminated on the left cheek" loading="lazy" />
+      <img src="content/images/portfolio/portrait-series-01/05.jpg" alt="Direct black-and-white portrait emerging from a deep dark backdrop" loading="lazy" />
+      <img src="content/images/portfolio/portrait-series-01/06.jpg" alt="Monochrome portrait resting chin on hand with wrist tattoo in side light" loading="lazy" />
+      <img src="content/images/portfolio/portrait-series-01/07.jpg" alt="Half-lit close monochrome portrait looking calmly toward the camera" loading="lazy" />
+      <img src="content/images/portfolio/portrait-series-01/08.jpg" alt="Candid monochrome portrait catching a quiet smile toward the side light" loading="lazy" />
+      <img src="content/images/portfolio/portrait-series-01/09.jpg" alt="Low-key monochrome portrait leaning gently forward with a soft expression" loading="lazy" />
+    </div>
+
+    <div class="inline-media-project" data-project="sould-skool-sessions">
+      <img src="content/images/portfolio/event-coverage-01/IMG_0514.jpg" alt="Early afternoon guests settling into the wooden patio booths at Soul'd Skool Sessions" loading="lazy" />
+      <img src="content/images/portfolio/event-coverage-01/IMG_0527.jpg" alt="Two guests talking near the courtyard entrance in denim and plaid" loading="lazy" />
+      <img src="content/images/portfolio/event-coverage-01/IMG_0531.jpg" alt="Friends catching up under the shaded patio roof before dusk" loading="lazy" />
+      <img src="content/images/portfolio/event-coverage-01/IMG_0544.jpg" alt="DJ in red striped jersey cueing up a track behind Pioneer decks" loading="lazy" />
+      <img src="content/images/portfolio/event-coverage-01/IMG_0559.jpg" alt="Smiling portrait of a guest in a pink graphic tee and sunglasses" loading="lazy" />
+      <img src="content/images/portfolio/event-coverage-01/IMG_0578.jpg" alt="Group of friends gathered around a red barrel table on the patio" loading="lazy" />
+      <img src="content/images/portfolio/event-coverage-01/IMG_0616.jpg" alt="DJ in white Wothi Zulu tee dialing in a transition on the mixer" loading="lazy" />
+      <img src="content/images/portfolio/event-coverage-01/IMG_0654.jpg" alt="DJ smiling behind Pioneer DJ decks in a printed off-shoulder top" loading="lazy" />
+      <img src="content/images/portfolio/event-coverage-01/IMG_0657.jpg" alt="Four women seated together on the patio with drinks and hookah" loading="lazy" />
+      <img src="content/images/portfolio/event-coverage-01/IMG_0666.jpg" alt="Couple embracing and smiling warmly inside the venue" loading="lazy" />
+      <img src="content/images/portfolio/event-coverage-01/IMG_0674.jpg" alt="Friends sharing platters and cold drinks around a barrel table" loading="lazy" />
+      <img src="content/images/portfolio/event-coverage-01/IMG_0682.jpg" alt="Two guests at the warmly lit Monkey Shoulder bar" loading="lazy" />
+      <img src="content/images/portfolio/event-coverage-01/IMG_0775.jpg" alt="Nighttime set with DJ in black Wothi Zulu tee working the decks" loading="lazy" />
+      <img src="content/images/portfolio/event-coverage-01/IMG_0829.jpg" alt="Four friends smiling together inside the lounge after dark" loading="lazy" />
+      <img src="content/images/portfolio/event-coverage-01/IMG_0893.jpg" alt="Two DJs playing back-to-back on the Pioneer booth late in the session" loading="lazy" />
+    </div>
+
+    <div class="inline-media-project" data-project="iskorobho-pop-up">
+      <img src="content/images/portfolio/iskorobho-popup/IMG_0047.jpg" alt="Wide view of the i'skorobho pop-up shop tents, rails, cap display, and guests" loading="lazy" />
+      <img src="content/images/portfolio/iskorobho-popup/IMG_0345.jpg" alt="Hosts holding purple and pink i'skorobho character t-shirts beneath the red branded canopy" loading="lazy" />
+      <img src="content/images/portfolio/iskorobho-popup/IMG_0182.jpg" alt="Guest inspecting an is'korobho clothing cream t-shirt on a hanger" loading="lazy" />
+      <img src="content/images/portfolio/iskorobho-popup/IMG_0045.jpg" alt="Close-up of i'skorobho five-panel caps arranged beside stay inspired knitwear" loading="lazy" />
+      <img src="content/images/portfolio/iskorobho-popup/IMG_0134.jpg" alt="Three guests admiring a cream stay inspired sunflower graphic garment" loading="lazy" />
+      <img src="content/images/portfolio/iskorobho-popup/IMG_0043.jpg" alt="Colourful i'skorobho t-shirts hanging against the terracotta courtyard wall" loading="lazy" />
+      <img src="content/images/portfolio/iskorobho-popup/IMG_0042.jpg" alt="Washed grey and black i'skorobho t-shirts on the rail with caps below" loading="lazy" />
+      <img src="content/images/portfolio/iskorobho-popup/IMG_0060.jpg" alt="Guests browsing headwear and clothing racks under the red canopy" loading="lazy" />
+      <img src="content/images/portfolio/iskorobho-popup/IMG_0044.jpg" alt="Sweatshorts, hoodies, and caps displayed across the outdoor stall" loading="lazy" />
+      <img src="content/images/portfolio/iskorobho-popup/IMG_0111.jpg" alt="Guests standing by the clothing rail wearing i'skorobho stay inspired apparel" loading="lazy" />
+      <img src="content/images/portfolio/iskorobho-popup/IMG_0151.jpg" alt="Two guests walking through the venue in black and cream stay inspired tees" loading="lazy" />
+      <img src="content/images/portfolio/iskorobho-popup/IMG_0040.jpg" alt="Guests gathered around wooden tables under the shade canopy" loading="lazy" />
+      <img src="content/images/portfolio/iskorobho-popup/IMG_0061.jpg" alt="Golden-hour crowd across the pop-up courtyard" loading="lazy" />
+      <img src="content/images/portfolio/iskorobho-popup/IMG_0098.jpg" alt="Evening gathering across the courtyard seating and garment racks" loading="lazy" />
+      <img src="content/images/portfolio/iskorobho-popup/IMG_0440.jpg" alt="Guest smiling with an is'korobho clothing shopping bag at night" loading="lazy" />
+    </div>
+
+    <div class="inline-media-project" data-project="nokubongas-vlog">
+      <video src="content/images/portfolio/nokubonga-vlog/nokubonga-vlog-intro.mp4" controls playsinline preload="metadata" aria-label="Nokubonga's Vlog introduction film"></video>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL: PROJECT CASE STUDY VIEWER
+       ======================================================== -->
+  <div class="project-modal" id="project-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-container">
+      <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Close project modal">&times;</button>
+      <div class="modal-content" id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       FOOTER
+       ======================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-top">
+        <div class="footer-brand-huge">
+          <span class="en-huge">Big Bang Studio</span>
+          <span class="ZL-huge">Ukuqala Komhlaba</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-legal">
+          <p>© <span id="current-year">2026</span> Big Bang Studio. All rights reserved.</p>
+          <div class="legal-links">
+            <a href="#hero">Privacy Policy</a>
+            <span class="sep">/</span>
+            <a href="#hero">Terms of Service</a>
+            <span class="sep">/</span>
+            <a href="#hero">Cookie Settings</a>
+          </div>
+        </div>
+
+        <button type="button" class="back-to-top" id="back-to-top" aria-label="Scroll back to top">
+          <span>TOP</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 19V5M5 12l7-7 7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Pure JavaScript files -->
+  <script src="i18n.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Process — Low Fi & High Fi | Big Bang Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --acid: #d6ff00;
+      --cyber: #00e5ff;
+      --magenta: #ff2bd6;
+      --ink: #050508;
+      --paper: #0d0d12;
+      --line: #2a2a34;
+      --muted: #8b8b98;
+      --white: #f5f5f7;
+      --chrome1: #ffffff;
+      --chrome2: #c9d3e2;
+      --chrome3: #7f8ea6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--ink);
+      color: var(--white);
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      line-height: 1.55;
+    }
+
+    /* CRT scanlines over the whole doc */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9990;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.02) 0px,
+        rgba(255, 255, 255, 0.02) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+    }
+
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      backdrop-filter: blur(10px);
+      background: rgba(5, 5, 8, 0.82);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+    }
+
+    .brand { font-family: 'Orbitron', sans-serif; font-weight: 900; letter-spacing: 0.08em; }
+
+    .brand span { color: var(--acid); }
+
+    .tag { font-size: 11px; letter-spacing: 0.3em; color: var(--muted); text-transform: uppercase; }
+
+    .pilots {
+      display: flex;
+      gap: 10px;
+    }
+
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      padding: 7px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+    }
+
+    .pill.on { border-color: var(--cyber); color: var(--cyber); box-shadow: 0 0 12px rgba(0, 229, 255, 0.35); }
+
+    .hero {
+      padding: 72px 0 40px;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .hero h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(30px, 5vw, 54px);
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      background: linear-gradient(120deg, #fff 0%, var(--chrome2) 45%, var(--chrome3) 80%, var(--white) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p { margin-top: 14px; color: var(--muted); max-width: 720px; }
+
+    .intro-cols {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .stat {
+      border: 1px solid var(--line);
+      border-left: 2px solid var(--cyber);
+      padding: 16px 18px;
+      background: var(--paper);
+    }
+
+    .stat b { font-family: 'Orbitron', sans-serif; color: var(--acid); font-size: 18px; display: block; }
+
+    .stat span { font-size: 12px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+
+    .ruling {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 56px 0 24px;
+    }
+
+    .ruling h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 20px;
+      white-space: nowrap;
+    }
+
+    .ruling .lofi h2 { color: var(--cyber); }
+
+    .ruling .hifi h2 { color: var(--acid); }
+
+    .ruling::after { content: ""; flex: 1; height: 1px; }
+
+    .ruling.lofi::after { background: linear-gradient(90deg, var(--cyber), transparent); }
+
+    .ruling.hifi::after { background: linear-gradient(90deg, var(--acid), transparent); }
+
+    .sub { color: var(--muted); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 22px;
+      margin: 18px 0 28px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .legend i { display: inline-block; width: 12px; height: 12px; border: 1px solid var(--muted); margin-right: 6px; vertical-align: -1px; }
+
+    .legend .b { border-style: dashed; border-color: var(--cyber); }
+
+    .legend .img { background: repeating-linear-gradient(45deg, transparent 0 4px, rgba(139,139,152,0.35) 4px 6px); }
+
+    /* ---------- LOW FIDELITY WIREFRAMES ---------- */
+    .wf {
+      border: 1px solid var(--line);
+      background: var(--paper);
+    }
+
+    .wf-frame {
+      outline: 1px dashed var(--cyber);
+      outline-offset: 6px;
+      padding: 8px;
+      margin: 10px;
+    }
+
+    .wf-label {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      color: var(--cyber);
+      text-transform: uppercase;
+      margin: 10px 0 4px 10px;
+    }
+
+    .wf-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .wf-box {
+      border: 1px dashed rgba(139, 139, 152, 0.7);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 8px;
+    }
+
+    .wf-box.dull { border-color: rgba(139, 139, 152, 0.35); color: rgba(139, 139, 152, 0.5); }
+
+    .wf-box.acid { border-color: var(--acid); color: var(--acid); }
+
+    .wf-box.cyber { border-color: var(--cyber); color: var(--cyber); }
+
+    .wf-box.img { border-style: dashed; }
+
+    .wf-box .ghost {
+      width: 60%;
+      height: 5px;
+      background: rgba(139, 139, 152, 0.3);
+    }
+
+    /* desktop skeleton */
+    .skel-d { display: flex; flex-direction: column; gap: 8px; margin: 6px; }
+
+    .skel-row { display: flex; gap: 8px; }
+
+    .skel-row .span3 { flex: 3; } .skel-row .span1 { flex: 1; } .skel-row .span2 { flex: 2; }
+
+    .skel-d > .wf-box { min-height: 52px; }
+
+    .skel-d .wf-box.grow { min-height: 190px; }
+
+    /* mobile skeleton */
+    .skel-m { display: flex; flex-direction: column; gap: 8px; margin: 6px; }
+
+    .skel-m > .wf-box { min-height: 40px; }
+
+    .skel-m .wf-box.grow { min-height: 120px; }
+
+    .annots { list-style: none; margin-top: 22px; display: grid; gap: 10px; }
+
+    .annots li {
+      display: flex;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid rgba(42, 42, 52, 0.6);
+      padding-top: 10px;
+    }
+
+    .annots li b { color: var(--white); font-weight: 600; min-width: 150px; }
+
+    .annots li b i { color: var(--cyber); font-style: normal; }
+
+    /* ---------- HIGH FIDELITY ---------- */
+    .hifi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .view { border: 1px solid var(--line); background: var(--paper); overflow: hidden; }
+
+    .view-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--acid);
+      text-transform: uppercase;
+    }
+
+    .view-head span { color: var(--muted); }
+
+    .stage { width: 100%; overflow: hidden; background: #000; }
+
+    .stage.desktop { height: 460px; }
+
+    .stage.mobile { height: 540px; }
+
+    .stage iframe {
+      border: 0;
+      background: #000;
+      transform-origin: top left;
+    }
+
+    .stage.desktop iframe { width: 1280px; height: 4300px; transform: scale(0.5); }
+
+    .stage.mobile iframe { width: 390px; height: 4200px; transform: scale(0.72); }
+
+    .stage.scroll-wrap { overflow: auto; }
+
+    footer {
+      margin-top: 60px;
+      border-top: 1px solid var(--line);
+      padding: 30px 0 40px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    footer .big {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 40px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      background: linear-gradient(135deg, #fff, var(--chrome2) 40%, var(--chrome3) 70%, #fff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 900px) {
+      .wf-grid, .hifi-grid { grid-template-columns: 1fr; }
+      .skel-d .wf-box.grow { min-height: 160px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <div>
+        <div class="brand">BIG BANG<span>.</span>STUDIO</div>
+        <div class="tag">Interactive Media 1 — Brief 02</div>
+      </div>
+      <div class="pilots">
+        <div class="pill on">LOW FI</div>
+        <div class="pill">HIGH FI</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Design Process — Layout</h1>
+      <p>
+        Low-fidelity (wireframe) and high-fidelity (final rendered) layout designs for the
+        Big Bang Studio website. The Low Fi maps structure and hierarchy in greyscale boxes;
+        the High Fi panels embed the live build so the real visual language can be reviewed
+        at desktop and mobile widths.
+      </p>
+      <div class="intro-cols">
+        <div class="stat"><b>01</b><span>Low Fi — Structure &amp; hierarchy</span></div>
+        <div class="stat"><b>02</b><span>High Fi — Final Y2K visual language</span></div>
+        <div class="stat"><b>03</b><span>Responsive — Desktop + Mobile</span></div>
+        <div class="stat"><b>04</b><span>Built on /bigbangstudio index.html</span></div>
+      </div>
+    </section>
+
+    <!-- ============ LOW FIDELITY ============ -->
+    <div class="ruling lofi"><h2>01 — Low Fidelity</h2></div>
+    <p class="sub">Wireframe skeletons · greyscale placeholders · no styling</p>
+
+    <div class="legend">
+      <span><i class="b"></i>structure box</span>
+      <span><i></i>content block</span>
+      <span><i class="img"></i>image / media</span>
+      <span><i class="b" style="border-color:var(--acid)"></i>interactive</span>
+    </div>
+
+    <div class="wf">
+      <div class="wf-frame">
+        <div class="wf-grid">
+          <div>
+            <div class="wf-label">Desktop wireframe — 1440 × 900 → full scroll</div>
+            <div class="skel-d">
+              <div class="skel-row">
+                <div class="wf-box span3">Logo — BIG BANG STUDIO</div>
+                <div class="wf-box span1">Nav links</div>
+                <div class="wf-box span1">EN / ZL toggle</div>
+              </div>
+              <div class="wf-box grow cyber">
+                HERO — 100vh
+                <div class="wf-box span1" style="width:80%">GL OBE (animated wireframe)</div>
+                <div class="wf-box span1" style="width:80%">Title text left / right of globe</div>
+                <div class="wf-box span1 dull" style="width:80%">EXPLORE WORK → scroll</div>
+              </div>
+              <div class="wf-box">Marquee ticker</div>
+              <div class="wf-box">Selected Work — filter pills + card grid</div>
+              <div class="wf-box">Services — three columns</div>
+              <div class="wf-box dull">Stats — 4 counters</div>
+              <div class="wf-box">Studio Locations — 3 cards</div>
+              <div class="wf-box">News — article rail</div>
+              <div class="wf-box">Careers — job list</div>
+              <div class="wf-box">Contact — form + details</div>
+              <div class="wf-box dull">Footer — big type + links</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="wf-label">Mobile wireframe — 390px</div>
+            <div class="skel-m">
+              <div class="skel-row">
+                <div class="wf-box span3">Logo</div>
+                <div class="wf-box span1">☰ drawer</div>
+              </div>
+              <div class="wf-box grow cyber">HERO — globe + type</div>
+              <div class="wf-box">Marquee</div>
+              <div class="wf-box">Work cards (1-col)</div>
+              <div class="wf-box">Services (stacked)</div>
+              <div class="wf-box dull">Stats</div>
+              <div class="wf-box">Locations</div>
+              <div class="wf-box">News</div>
+              <div class="wf-box">Careers</div>
+              <div class="wf-box">Contact</div>
+              <div class="wf-box dull">Footer</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ul class="annots">
+      <li><b><i>Nav</i></b>Sticky bar: brand · Work / Services / Studio · EN/ZL language switch (top right, controls hero title highlight)</li>
+      <li><b><i>Hero</i></b>Single full-viewport stage. Animated Y2K wireframe globe centered as focal point, title type seated on either side of the globe, liquid distortion follows cursor as a clipped lens</li>
+      <li><b><i>Work</i></b>Filter pills segment cards; each card = image area + tags + H3 + link</li>
+      <li><b><i>Services</i></b>Three equal columns with chrome rail accents; hover glow</li>
+      <li><b><i>Stats</i></b>Counter row with chrome-gradient numerals</li>
+      <li><b><i>Locations / News / Careers / Contact</i></b>Repeated HUD-style card language; contact has full form + credentials footer</li>
+    </ul>
+
+    <!-- ============ HIGH FIDELITY ============ -->
+    <div class="ruling hifi"><h2>02 — High Fidelity</h2></div>
+    <p class="sub">Final rendered build embedded as live view — same origin, served by Live Server</p>
+
+    <div class="hifi-grid">
+      <div class="view">
+        <div class="view-head">Desktop <span>1280px</span></div>
+        <div class="stage desktop scroll-wrap">
+          <iframe src="index.html" title="Big Bang Studio — high fidelity desktop preview" loading="lazy"></iframe>
+        </div>
+      </div>
+
+      <div class="view">
+        <div class="view-head">Mobile <span>390px</span></div>
+        <div class="stage mobile scroll-wrap">
+          <iframe src="index.html" title="Big Bang Studio — high fidelity mobile preview" loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <ul class="annots">
+      <li><b><i>Palette</i></b>Black void base, chrome gradients, signal colors — <span style="color:var(--cyber)">CYAN #00e5ff</span> · <span style="color:var(--acid)">ACID #d6ff00</span> · <span style="color:var(--magenta)">MAGENTA #ff2bd6</span></li>
+      <li><b><i>Type</i></b>Orbitron (display / HUD) + Space Grotesk (body) + Zulu font for UKUQALA KOMHLABA</li>
+      <li><b><i>FX</i></b>CRT scanlines, chrome text gradients, glitch hovers, marquee ticker, mouse-warp lens, glowing wireframe globe</li>
+    </ul>
+
+    <footer>
+      <div class="big">BIG BANG STUDIO</div>
+      <div>Design process — low fi &amp; high fi<br />Big Bang Studio · Interactive Media 1 · Brief 02</div>
+    </footer>
+  </main>
+</body>
+</html>

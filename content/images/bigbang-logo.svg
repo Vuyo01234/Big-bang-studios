@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Big Bang Studio">
+  <title>Big Bang Studio</title>
+  <defs>
+    <!-- Liquid silver with cool watery reflections -->
+    <linearGradient id="silverWater" gradientUnits="userSpaceOnUse" x1="16" y1="10" x2="104" y2="110">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="0.18" stop-color="#cfe3ee" />
+      <stop offset="0.34" stop-color="#8fa9ba" />
+      <stop offset="0.5" stop-color="#f4fbff" />
+      <stop offset="0.66" stop-color="#a8c3d3" />
+      <stop offset="0.82" stop-color="#e8f4fa" />
+      <stop offset="1" stop-color="#b6ccda" />
+    </linearGradient>
+    <linearGradient id="waterSheen" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="100" y2="120">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95" />
+      <stop offset="0.4" stop-color="#ffffff" stop-opacity="0.1" />
+      <stop offset="0.7" stop-color="#d8f3ff" stop-opacity="0.8" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.2" />
+    </linearGradient>
+
+    <!-- One connected form: mirrored B bowls sharing a stem.
+         Even-odd cutouts: chevron counters + a star in the stem. -->
+    <path id="bb-shape" fill-rule="evenodd" d="
+      M58 16H30L16 30V48L28 60L16 72V90L30 104H58H62H90L104 90V72L92 60L104 48V30L90 16H62H58Z
+      M44 26H30L24 34L32 40L24 46L30 54H44Z
+      M44 70H28L22 78L30 84L22 90L28 98H44Z
+      M76 26H90L96 34L88 40L96 46L90 54H76Z
+      M76 70H92L98 78L90 84L98 90L92 98H76Z
+      M60 52L61.5 57L65 60L61.5 63L60 68L58.5 63L55 60L58.5 57Z" />
+  </defs>
+
+  <use href="#bb-shape" fill="url(#silverWater)" />
+  <use href="#bb-shape" fill="url(#waterSheen)" opacity="0.55" />
+</svg>
