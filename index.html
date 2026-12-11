@@ -6,23 +6,23 @@
   <title>Big Bang Studio</title>
   <meta name="description" content="Big Bang Studio is a creative agency based in Johannesburg, South Africa, working across photography, interactive media, motion, and brand design." />
 
-  <!-- Open Graph / Meta -->
+
   <meta property="og:title" content="Big Bang Studio" />
   <meta property="og:description" content="Big Bang Studio is a creative agency based in Johannesburg, South Africa, working across photography, interactive media, motion, and brand design." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <!-- Typography: editorial serif for display, restrained grotesque for text -->
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <!-- Pure CSS stylesheet -->
+
   <link rel="stylesheet" href="style.css" />
 </head>
 <body data-lang="en">
 
-  <!-- Fixed navigation -->
+  
   <header class="navbar" id="navbar">
     <div class="nav-container">
       <a href="#hero" class="nav-brand" aria-label="Big Bang Studio Home">
@@ -48,7 +48,6 @@
         </button>
       </nav>
 
-      <!-- Mobile Hamburger Button -->
       <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Open mobile menu" aria-expanded="false">
         <span class="hamburger-bar"></span>
         <span class="hamburger-bar"></span>
@@ -56,7 +55,7 @@
     </div>
   </header>
 
-  <!-- Fullscreen Mobile Navigation Drawer -->
+
   <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
     <div class="mobile-drawer-inner">
       <nav class="mobile-nav-links">
@@ -76,9 +75,7 @@
   </div>
 
   <main>
-    <!-- ========================================================
-         HERO
-         ======================================================== -->
+
     <section class="hero-section" id="hero">
       <div class="container hero-inner">
         <div class="hero-copy">
@@ -142,9 +139,7 @@
       </div>
     </section>
 
-    <!-- ========================================================
-         SECTION 01: SELECTED WORK (4 items)
-         ======================================================== -->
+
     <section class="section" id="work">
       <div class="container">
         <div class="section-header">
@@ -153,7 +148,7 @@
           <p class="section-subtitle">A selection of photography, interactive media, and motion work, with creative direction from Big Bang Studio.</p>
         </div>
 
-        <!-- Filter Tabs -->
+    
         <div class="filter-bar" role="tablist" aria-label="Portfolio filters">
           <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">ALL</button>
           <button type="button" class="filter-btn" data-filter="portrait" role="tab" aria-selected="false">PORTRAIT</button>
@@ -162,7 +157,7 @@
           <button type="button" class="filter-btn" data-filter="interactive" role="tab" aria-selected="false">INTERACTIVE MEDIA &amp; MOTION</button>
         </div>
 
-        <!-- Work Grid (4 Selected Projects) -->
+
         <div class="work-grid" id="work-grid">
           <article class="work-card" data-category="portrait" data-project="portrait-series-01" tabindex="0" role="button" aria-label="Portrait Series 01 — VIEW CASE STUDY">
             <div class="work-card-media">
@@ -239,9 +234,6 @@
       </div>
     </section>
 
-    <!-- ========================================================
-         SECTION 02: CAPABILITIES & SERVICES
-         ======================================================== -->
     <section class="section section-dark" id="services">
       <div class="container">
         <div class="section-header">
@@ -314,9 +306,7 @@
       </div>
     </section>
 
-    <!-- ========================================================
-         SECTION 03: ABOUT THE STUDIO
-         ======================================================== -->
+
     <section class="section" id="about">
       <div class="container">
         <div class="section-header">
@@ -372,9 +362,7 @@
       </div>
     </section>
 
-    <!-- ========================================================
-         SECTION 04: NEWS & RECOGNITION
-         ======================================================== -->
+
     <section class="section" id="news">
       <div class="container">
         <div class="section-header">
@@ -423,9 +411,7 @@
       </div>
     </section>
 
-    <!-- ========================================================
-         SECTION 05: CAREERS
-         ======================================================== -->
+
     <section class="section section-dark" id="careers">
       <div class="container">
         <div class="section-header">
@@ -475,9 +461,6 @@
       </div>
     </section>
 
-    <!-- ========================================================
-         SECTION 06: CONTACT DETAILS
-         ======================================================== -->
     <section class="section" id="contact">
       <div class="container">
         <div class="section-header">
@@ -548,11 +531,7 @@
     </section>
   </main>
 
-  <!-- ========================================================
-       INLINE MEDIA: every project image and video
-       (kept in the HTML as real tags; hidden so the layout is
-       unchanged - script.js still renders the visible galleries)
-       ======================================================== -->
+
   <div class="inline-media" hidden aria-hidden="true">
     <div class="inline-media-project" data-project="portrait-series-01">
       <img src="content/images/portfolio/portrait-series-01/01.jpg" alt="Environmental monochrome portrait seated against a dark curtain looking upward" loading="lazy" />
@@ -607,9 +586,7 @@
     </div>
   </div>
 
-  <!-- ========================================================
-       MODAL: PROJECT CASE STUDY VIEWER
-       ======================================================== -->
+
   <div class="project-modal" id="project-modal" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="modal-backdrop" id="modal-backdrop"></div>
     <div class="modal-container">
@@ -618,9 +595,6 @@
     </div>
   </div>
 
-  <!-- ========================================================
-       FOOTER
-       ======================================================== -->
   <footer class="site-footer">
     <div class="container footer-container">
       <div class="footer-top">
@@ -652,7 +626,6 @@
     </div>
   </footer>
 
-  <!-- Pure JavaScript file -->
   <script src="script.js"></script>
 </body>
 </html>
