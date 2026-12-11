@@ -1,6 +1,0 @@
-{
-  "name": "Big Bang Studio",
-  "description": "Big Bang Studio is a creative agency based in Johannesburg, South Africa, working across photography, interactive media, motion, and brand design.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
